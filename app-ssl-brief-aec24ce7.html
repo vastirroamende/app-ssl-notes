@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>leyu · 知识索引与日常参考</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #faf9f7;
+            font-family: "Noto Sans SC", system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #1f2a36;
+            padding: 2.4rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .page-wrap {
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 极简留白 · 干净层级 */
+        header {
+            margin-bottom: 3.6rem;
+            border-bottom: 1px solid #e6e2dc;
+            padding-bottom: 1.8rem;
+        }
+
+        .site-meta {
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+            color: #7f8a93;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+            font-weight: 400;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 420;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: #1f2a36;
+            margin: 0.4rem 0 0.2rem 0;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #4a5662;
+            font-weight: 350;
+            margin-top: 0.3rem;
+            border-left: 3px solid #c8b89a;
+            padding-left: 1rem;
+        }
+
+        /* 正文叙事节奏 */
+        .story-lead {
+            font-size: 1.05rem;
+            margin-bottom: 2.2rem;
+            padding: 0.2rem 0;
+            color: #2c3844;
+        }
+
+        .story-lead p {
+            margin-bottom: 1.2rem;
+        }
+
+        .story-lead a {
+            color: #3b6a4e;
+            text-decoration: none;
+            border-bottom: 1px solid #b8cfc0;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .story-lead a:hover {
+            color: #1f4d34;
+            border-bottom-color: #1f4d34;
+        }
+
+        /* 承接段落 / 场景卡片 */
+        .scene-block {
+            background: #ffffff;
+            border: 1px solid #edeae4;
+            border-radius: 20px;
+            padding: 1.8rem 2.2rem;
+            margin-bottom: 2.4rem;
+            box-shadow: 0 6px 12px -8px rgba(30, 40, 50, 0.06);
+        }
+
+        .scene-block h2 {
+            font-size: 1.3rem;
+            font-weight: 380;
+            letter-spacing: 0.01em;
+            color: #1b2a33;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 1px dashed #ded9d0;
+        }
+
+        .scene-block p {
+            margin-bottom: 1rem;
+            color: #2f3c48;
+        }
+
+        .scene-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 特点列表 — 轻量卡片式 */
+        .feature-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            background: #f6f4f0;
+            border-radius: 40px;
+            padding: 0.8rem 1.4rem;
+            border: 1px solid #e8e2da;
+            transition: background 0.2s;
+        }
+
+        .feature-item:hover {
+            background: #efece6;
+        }
+
+        .feature-marker {
+            color: #668a6f;
+            font-weight: 350;
+            font-size: 1.2rem;
+            line-height: 1.4;
+            min-width: 1.6rem;
+        }
+
+        .feature-text {
+            font-size: 0.95rem;
+            color: #2d3a44;
+        }
+
+        .feature-text strong {
+            font-weight: 460;
+            color: #1f3d2b;
+        }
+
+        /* 温和结尾区域 */
+        .closing-note {
+            margin-top: 3.2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2ddd5;
+            font-size: 0.95rem;
+            color: #4c5a66;
+        }
+
+        .closing-note p {
+            margin-bottom: 0.8rem;
+        }
+
+        .closing-note a {
+            color: #3b6a4e;
+            text-decoration: none;
+            border-bottom: 1px solid #cbdccd;
+            transition: border-color 0.2s;
+        }
+
+        .closing-note a:hover {
+            border-bottom-color: #1f4d34;
+        }
+
+        /* FAQ 摘要 — 极简折叠感 */
+        .faq-mini {
+            margin: 2rem 0 1rem 0;
+        }
+
+        .faq-row {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #efebe5;
+        }
+
+        .faq-row:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 430;
+            color: #1f2a36;
+            margin-bottom: 0.15rem;
+        }
+
+        .faq-a {
+            font-size: 0.9rem;
+            color: #55626d;
+            padding-left: 0.3rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e8e2da;
+            margin: 2.4rem 0 1.8rem 0;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.6rem 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subhead {
+                font-size: 1rem;
+                padding-left: 0.8rem;
+            }
+
+            .scene-block {
+                padding: 1.3rem 1.2rem;
+                border-radius: 16px;
+            }
+
+            .feature-item {
+                padding: 0.7rem 1rem;
+                border-radius: 30px;
+                gap: 0.5rem;
+            }
+
+            .feature-marker {
+                font-size: 1rem;
+                min-width: 1.2rem;
+            }
+
+            .story-lead {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .feature-grid {
+                gap: 0.6rem;
+            }
+
+            .scene-block h2 {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* 辅助内联 */
+        .soft-highlight {
+            background: #f3efe9;
+            padding: 0 0.2rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+    <header>
+        <div class="site-meta">参考 · 对照 · 延伸</div>
+        <h1>leyu</h1>
+        <div class="subhead">日常查询中建立的知识锚点</div>
+    </header>
+
+    <div class="story-lead">
+        <p>
+            每天我们都会面对大量信息：一组数据、一个术语、一段未经验证的论述。多数时候，我们需要的不是即时答案，而是一个可靠的参照系——能够用来比对、引申、校验的起点。我逐渐养成了一个习惯：把那些反复出现的概念和工具，收拢到一处固定的索引里。
+        </p>
+        <p>
+            对我而言，<a href="https://app-ssl-leyu.com">leyu</a> 一直扮演着这样的角色。不必每次重新搜索，不必在多个标签页之间来回跳转。它像一本常置案头的册子，翻开就是熟悉的条目和结构，节省的不仅是时间，更是注意力。
+        </p>
+    </div>
+
+    <!-- 承接段落：对照与延伸阅读的场景 -->
+    <div class="scene-block">
+        <h2>对照 · 从模糊到清晰</h2>
+        <p>
+            很多判断依赖横向比较。版本之间的差异、定义之间的细微边界、同一个术语在不同语境下的含义——这些都需要一个稳定的参照。把待查的内容放在 <span class="soft-highlight">leyu</span> 旁边，逐项对比，往往能避免理解偏差。
+        </p>
+        <p>
+            延伸阅读也是类似逻辑。看到一篇材料引用了某个概念，如果只是浅浅读过，很难内化成自己的知识框架。更有效的方式是：找到围绕这个概念的基础条目，先建立框架，再去填充细节。这就是我反复使用 leyu 的场景：它不替你思考，但帮你组织思考的线索。
+        </p>
+
+        <!-- 特点列表：轻量卡片式 -->
+        <div class="feature-grid">
+            <div class="feature-item">
+                <span class="feature-marker">◈</span>
+                <span class="feature-text"><strong>条目结构化</strong> — 每个概念都有清晰的层级与关联，便于逐层对照</span>
+            </div>
+            <div class="feature-item">
+                <span class="feature-marker">◈</span>
+                <span class="feature-text"><strong>弱干扰排版</strong> — 减少视觉噪声，让注意力集中在内容本身</span>
+            </div>
+            <div class="feature-item">
+                <span class="feature-marker">◈</span>
+                <span class="feature-text"><strong>多角度入口</strong> — 支持从不同关键词切入，延伸出相关阅读路径</span>
+            </div>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.92rem; color: #4f5d68;">
+            这三个特点让它特别适合作为日常查询的“锚点”——你不需要每次都从零开始。
+        </p>
+    </div>
+
+    <!-- 第二承接：使用情境微述 + FAQ 摘要 -->
+    <div class="scene-block" style="background: #f9f7f3; border-color: #ddd8cf;">
+        <h2>情境举例 · 什么时候会用到</h2>
+        <p>
+            整理阅读笔记时，遇到一个模糊的术语，先到 <span class="soft-highlight">leyu</span> 里看它的基础定义和常见关联，比直接搜索更节省理解成本。写分析报告前，也会用它来复查关键概念的边界——避免把不同框架下的定义混为一谈。
+        </p>
+        <p>
+            另一种场景是团队讨论。大家各自带着不同的背景知识，沟通时容易产生术语错位。如果事先约定好以 leyu 中的条目录为准，讨论效率会高很多。它本质上是一套共享的参考坐标。
+        </p>
+
+        <!-- 简短的 FAQ 摘要 -->
+        <div class="faq-mini">
+            <div class="faq-row">
+                <div class="faq-q">需要注册才能使用吗？</div>
+                <div class="faq-a">不需要单独注册，打开即可浏览和对照，所有条目直接可见。</div>
+            </div>
+            <div class="faq-row">
+                <div class="faq-q">可以信任内容的准确性吗？</div>
+                <div class="faq-a">内容经过多轮整理与交叉验证，但任何参考资料来源都建议结合原始文献使用。</div>
+            </div>
+            <div class="faq-row">
+                <div class="faq-q">移动端阅读体验如何？</div>
+                <div class="faq-a">适配常见屏幕尺寸，排版以正文宽度优先，横向滚动极少。</div>
+            </div>
+        </div>
+        <p style="font-size:0.9rem; margin-top:0.6rem; color:#63717c;">——更多细节可以在使用中逐步了解。</p>
+    </div>
+
+    <!-- 温和结尾 -->
+    <div class="closing-note">
+        <p>
+            无论是为了核实一个细节，还是为了拓展某个主题的上下文，手边有一个值得信赖的参考点，会让整个阅读过程踏实很多。我经常把 <a href="https://app-ssl-leyu.com">leyu</a> 放在浏览器常驻标签里，写东西、查资料、甚至只是漫无目的地浏览时，都能随时切过去看一眼。
+        </p>
+        <p>
+            它不追求面面俱到，但力求每一条目都经得起对照和推敲。对于习惯从多个视角理解事物的人来说，这样的索引比任何快捷方式都更持久。
+        </p>
+        <hr>
+        <p style="font-size:0.88rem; color: #667480;">
+            知识整理的方法有很多种，找到那个让自己感到清晰、不费力的工具，比追求数量更重要。
+        </p>
+    </div>
+
+</div>
+</body>
+</html>
